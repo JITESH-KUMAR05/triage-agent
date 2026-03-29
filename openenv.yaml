@@ -1,0 +1,17 @@
+name: email-triage
+version: 0.1.0
+description: "A real-world high-volume email triage environment requiring agents to read, classify, draft replies, and route complex email threads."
+tasks:
+  - id: easy
+    description: "Binary urgent/non-urgent classification."
+  - id: medium
+    description: "Reading long emails and drafting concise summaries/replies."
+  - id: hard
+    description: "Resolving complex multi-turn email threads."
+environment:
+  dockerfile: Dockerfile
+  build_context: .
+entrypoint:
+  type: python
+  module: env
+  class: EmailTriageEnv
